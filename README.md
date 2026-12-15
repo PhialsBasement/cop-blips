@@ -40,6 +40,30 @@ Rejected: the colour override (`0xB8122E322D15FD34`) writes slot `+160`
 `data/ai/components/blipcomponent` (style `0x318c617c`; `0xe65fe218` is a modifier, not
 a style) did not draw when made by a script.
 
+## VISE version
+
+`vise/` holds the same mod as a Luau script for [VISE](https://github.com/letilav0/VISE):
+same peds, same style and colour modifiers, and the same stats line in VISE's log.
+
+Install: copy everything in `vise/scripts` into VISE's `scripts` folder, keeping
+`lib/cop_blips` as it is:
+
+```
+scripts/
+├── cop_blips.luau          the script VISE loads
+└── lib/cop_blips/logic.luau
+```
+
+Settings are the constants at the top of `cop_blips.luau` (`SHOW_COPS`, `SHOW_ENEMIES`,
+`BLIP_SCALE`, `UPDATE_EVERY_SECONDS`). On a reload or removal it takes its blips away.
+
+Test and check:
+
+```sh
+luau vise/tests/logic.test.luau                                   # logic tests
+python3 VISE/scripts/validate-luau-scripts.py --strict vise/scripts  # VISE's native/ABI check
+```
+
 ## Files
 
 - `cop_blips.cpp`: the plugin.
@@ -59,5 +83,7 @@ pengvin census --missing ViceHook.dll cop-blips.asi   # must show 0 missing
 
 ## Not yet checked in game
 
-Whether a layer-0 modifier recolours the person style's dot as expected, and whether
-GTA VI's police are in the COP relationship group (no cop has been near a test run yet).
+The VISE version has not been run in game yet.
+
+Whether GTA VI's police are in the COP relationship group (no cop has been near a test
+run yet).
